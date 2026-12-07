@@ -61,6 +61,25 @@ class block_trainingpathways extends block_base {
     }
 
     /**
+     * Full name of a Training Pathways table.
+     *
+     * Training Pathways 1.1.1 renamed its tables from local_tp_* to local_trainingpathways_*;
+     * older installs keep the old names.
+     *
+     * @param string $name Table name without its prefix, e.g. 'assignments'.
+     * @return string
+     */
+    private static function tp(string $name): string {
+        global $DB;
+        static $prefix = null;
+        if ($prefix === null) {
+            $prefix = $DB->get_manager()->table_exists('local_trainingpathways_assignments') ?
+                'local_trainingpathways_' : 'local_tp_';
+        }
+        return $prefix . $name;
+    }
+
+    /**
      * Get content.
      */
     public function get_content() {
@@ -74,7 +93,7 @@ class block_trainingpathways extends block_base {
         $this->content->footer = '';
 
         // Guard: local_trainingpathways must be installed.
-        if (!$DB->get_manager()->table_exists('local_tp_assignments')) {
+        if (!$DB->get_manager()->table_exists(self::tp('assignments'))) {
             $this->content->text = $this->render_empty(
                 get_string('not_installed', 'block_trainingpathways'),
                 '&#9888;'
@@ -95,8 +114,8 @@ class block_trainingpathways extends block_base {
         // Load user's assignments (active + completed).
         $assignments = $DB->get_records_sql(
             "SELECT a.*, p.name AS pathwayname, p.colour AS pathwaycolour, p.description AS pathwaydesc
-               FROM {local_tp_assignments} a
-               JOIN {local_tp_pathways} p ON p.id = a.pathwayid
+               FROM {" . self::tp('assignments') . "} a
+               JOIN {" . self::tp('pathways') . "} p ON p.id = a.pathwayid
               WHERE a.userid = :uid AND a.status IN ('active','completed')
               ORDER BY
                 CASE WHEN a.status = 'active' THEN 0 ELSE 1 END,
@@ -144,8 +163,8 @@ class block_trainingpathways extends block_base {
         // Progress: count required tasks done vs. total required.
         $totalrequired = (int)$DB->count_records_sql(
             "SELECT COUNT(t.id)
-               FROM {local_tp_tasks} t
-               JOIN {local_tp_stages} s ON s.id = t.stageid
+               FROM {" . self::tp('tasks') . "} t
+               JOIN {" . self::tp('stages') . "} s ON s.id = t.stageid
               WHERE s.pathwayid = :pid AND t.required = 1",
             ['pid' => $a->pathwayid]
         );
@@ -153,9 +172,9 @@ class block_trainingpathways extends block_base {
         if ($totalrequired > 0) {
             $donerequired = (int)$DB->count_records_sql(
                 "SELECT COUNT(p.id)
-                   FROM {local_tp_progress} p
-                   JOIN {local_tp_tasks}    t ON t.id = p.taskid
-                   JOIN {local_tp_stages}   s ON s.id = t.stageid
+                   FROM {" . self::tp('progress') . "} p
+                   JOIN {" . self::tp('tasks') . "}    t ON t.id = p.taskid
+                   JOIN {" . self::tp('stages') . "}   s ON s.id = t.stageid
                   WHERE p.assignmentid = :aid AND p.status = 'complete' AND t.required = 1",
                 ['aid' => $a->id]
             );
@@ -164,13 +183,13 @@ class block_trainingpathways extends block_base {
 
         // Stages with per-stage done/total counts.
         $stages = $DB->get_records(
-            'local_tp_stages',
+            self::tp('stages'),
             ['pathwayid' => $a->pathwayid],
             'sortorder ASC'
         );
 
         // Build progress map for this assignment.
-        $progressrows = $DB->get_records('local_tp_progress', ['assignmentid' => $a->id]);
+        $progressrows = $DB->get_records(self::tp('progress'), ['assignmentid' => $a->id]);
         $progressmap  = [];
         foreach ($progressrows as $pr) {
             $progressmap[$pr->taskid] = $pr->status;
@@ -210,7 +229,7 @@ class block_trainingpathways extends block_base {
                         . '+ ' . $remaining . ' more stage' . ($remaining > 1 ? 's' : '') . '</li>';
                     break;
                 }
-                $tasks = $DB->get_records('local_tp_tasks', ['stageid' => $stage->id]);
+                $tasks = $DB->get_records(self::tp('tasks'), ['stageid' => $stage->id]);
                 $stagedone  = 0;
                 $stagetotal = count($tasks);
                 foreach ($tasks as $task) {

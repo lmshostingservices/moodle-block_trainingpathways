@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.0.4] - 2026-12-07
+
+### Fixed
+- Keeps working with Training Pathways 1.1.1 and later, which renamed its database tables. Older
+  Training Pathways versions keep working too. Nothing to do after upgrading.
+
 ## [1.0.3] - 2026-12-07
 
 ### Changed

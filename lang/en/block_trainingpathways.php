@@ -5,6 +5,14 @@
 // it under the terms of the GNU General Public License as published by
 // the Free Software Foundation, either version 3 of the License, or
 // (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
  * Language strings for block_trainingpathways.
@@ -16,21 +24,20 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['pluginname']                      = 'My Training Pathway';
-$string['trainingpathways:addinstance']    = 'Add a Training Pathway block';
-$string['trainingpathways:myaddinstance']  = 'Add a Training Pathway block to My Moodle';
-
-$string['no_pathway']        = 'No training pathway has been assigned to you yet.';
-$string['view_full']         = 'View Full Pathway';
-$string['overall_progress']  = 'Overall Progress';
-$string['tasks_complete']    = '{$a->done} of {$a->total} tasks complete';
-$string['days_remaining']    = '{$a} days remaining';
-$string['days_overdue']      = '{$a} days overdue';
-$string['completed_badge']   = 'Completed';
 $string['active_badge']      = 'In Progress';
+$string['completed_badge']   = 'Completed';
+$string['days_overdue']      = '{$a} days overdue';
+$string['days_remaining']    = '{$a} days remaining';
+$string['no_pathway']        = 'No training pathway has been assigned to you yet.';
+$string['not_installed']     = 'The Training Pathways plugin is not installed.';
+$string['overall_progress']  = 'Overall Progress';
+$string['pluginname']                      = 'My Training Pathway';
+$string['privacy:metadata'] = 'The block_trainingpathways plugin does not store any personal data.';
 $string['stage_complete']    = 'Complete';
 $string['stage_inprogress']  = 'In Progress';
 $string['stage_notstarted']  = 'Not Started';
-$string['not_installed']     = 'The Training Pathways plugin is not installed.';
+$string['tasks_complete']    = '{$a->done} of {$a->total} tasks complete';
+$string['trainingpathways:addinstance']    = 'Add a Training Pathway block';
+$string['trainingpathways:myaddinstance']  = 'Add a Training Pathway block to My Moodle';
 
-$string['privacy:metadata'] = 'The block_trainingpathways plugin does not store any personal data.';
+$string['view_full']         = 'View Full Pathway';

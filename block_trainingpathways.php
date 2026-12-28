@@ -225,8 +225,11 @@ class block_trainingpathways extends block_base {
             foreach ($stages as $stage) {
                 if ($shown >= 5) {
                     $remaining = count($stages) - $shown;
+                    $morestages = $remaining === 1
+                        ? get_string('more_stage', 'block_trainingpathways')
+                        : get_string('more_stages', 'block_trainingpathways', $remaining);
                     $stagelisthtml .= '<li class="tp-block-stage-row" style="color:#868e96;font-style:italic">'
-                        . '+ ' . $remaining . ' more stage' . ($remaining > 1 ? 's' : '') . '</li>';
+                        . $morestages . '</li>';
                     break;
                 }
                 $tasks = $DB->get_records(self::tp('tasks'), ['stageid' => $stage->id]);
@@ -256,7 +259,8 @@ class block_trainingpathways extends block_base {
         // Completed banner.
         $completebanner = '';
         if ($iscomplete) {
-            $completebanner = '<div class="tp-block-complete-banner">&#10003; Pathway Complete</div>';
+            $completebanner = '<div class="tp-block-complete-banner">&#10003; '
+                . get_string('pathway_complete', 'block_trainingpathways') . '</div>';
         }
 
         return '

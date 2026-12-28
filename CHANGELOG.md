@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.0.5] - 2026-12-28
+
+### Fixed
+- The "more stages" line and the "Pathway Complete" banner can now be translated. They were the last two texts written in English in the block's code (issue #1). Nothing to do after upgrading.
+
 ## [1.0.4] - 2026-12-07
 
 ### Fixed
